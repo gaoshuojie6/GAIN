@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research materials alongside the associated article."
+title: "GAIN — Rapid-Update Generative Data Assimilation with a Numerical Dynamical Core"
+type: software
+repository-code: "https://github.com/gaoshuojie6/GAIN"
+authors:
+  - name: "GAIN contributors"

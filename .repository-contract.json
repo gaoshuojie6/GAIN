@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository_type": "product",
+  "main_branch": "master",
+  "required_paths": [
+    "README.md",
+    "AGENTS.md",
+    "docs",
+    "test"
+  ],
+  "documentation_routing": [
+    {
+      "change": "architecture, interfaces, data contracts",
+      "record": "docs/",
+      "verification": "test/"
+    },
+    {
+      "change": "procedures, decisions, findings, limitations",
+      "record": "docs/",
+      "verification": "test/"
+    },
+    {
+      "change": "purpose, setup, stable entry points",
+      "record": "README.md",
+      "verification": "repo-contract check"
+    }
+  ],
+  "constitution": {
+    "version": 1,
+    "pillars": [
+      "shared_kernel",
+      "persistent_memory",
+      "clean_local_and_remote_tree"
+    ]
+  },
+  "project_name": "GAIN"
+}

@@ -1,0 +1,69 @@
+% Editable 168-mm GAIN cycle schematic. Compile with pdflatex.
+% The clipped atmospheric, noise and grid glyphs come from the supplied Figure 1.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath,amssymb,graphicx}
+\usetikzlibrary{arrows.meta}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.965]{helvet}
+\definecolor{ink}{HTML}{243342}
+\definecolor{assim}{HTML}{0065B8}
+\definecolor{forecast}{HTML}{088338}
+\definecolor{condition}{HTML}{708194}
+\definecolor{shadea}{HTML}{F3F7FB}
+\definecolor{shadef}{HTML}{F3F8F4}
+% The source has a physical width of 476.22bp.
+\newcommand{\glyph}[6]{%
+  \begin{scope}
+    \clip (#1,#2) ellipse[x radius=#5bp,y radius=#6bp];
+    \node[anchor=south west] at ({#1-#3},{#2-#4}){\includegraphics[width=476.22bp]{source.pdf}};
+  \end{scope}}
+\newcommand{\noise}[2]{\glyph{#1}{#2}{58.48}{229.23}{19.23}{17.12}}
+\newcommand{\globe}[2]{\glyph{#1}{#2}{409.26}{229.24}{19.14}{17.05}}
+\newcommand{\stations}[2]{\glyph{#1}{#2}{212.57}{264.17}{14.97}{13.70}}
+\newcommand{\gridglobe}[2]{\glyph{#1}{#2}{224.10}{51.45}{10.72}{10.78}}
+\newcommand{\flowexpr}{\displaystyle\mathbf X^{(m)}(t)+\int_t^{t+\Delta t}
+  \mathcal F_{\mathrm{GMCORE}}\!\left(\mathbf X^{(m)}(s)\right)\,\mathrm ds}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,
+    every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sffamily\fontsize{9.4}{11}\selectfont},
+    panelmark/.style={font=\sffamily\bfseries\fontsize{12.5}{13}\selectfont},
+    aa/.style={draw=assim,line width=1.15bp,-{Latex[length=5.1bp,width=4.4bp]}},
+    ff/.style={draw=forecast,line width=1.15bp,-{Latex[length=5.1bp,width=4.4bp]}},
+    cc/.style={draw=condition,line width=.92bp,-{Latex[length=4.5bp,width=4bp]}},
+    sampler/.style={fill=shadea,draw=assim,line width=.57bp,rounded corners=2.8bp,minimum width=108bp,minimum height=21bp}]
+\path[use as bounding box] (0,0) rectangle (476.22,294);
+\node[panelmark] at (8.2,284) {a};
+\node[panelmark] at (8.2,179) {b};
+\draw[draw=condition!35,dash pattern=on 2.4bp off 2.4bp,line width=.5bp] (5,189.5)--(470,189.5);
+\foreach \y in {224,119}{
+ \noise{54}{\y}
+ \node at (54,\y+27.6) {$\mathcal N(\mathbf 0,\mathbf I)$};
+ \node[sampler] at (215,\y) {Generative assimilation};
+ \globe{419}{\y}
+ \draw[aa] (74,\y)--(160.6,\y);
+ \draw[aa] (269.3,\y)--(399,\y);
+ \stations{215}{\y+39.2}
+ \node at (215,\y+59.6) {Observations};
+ \draw[cc] (215,\y+25.1)--(215,\y+10.8);
+}
+\node at (419,251.4) {$\mathbf{x}_{t_0}^{a(m)}$};
+\node at (413,146.4) {$\mathbf{x}_{t}^{a(m)}$};
+\draw[cc,dashed] (432,211.3)--(432,133);
+\node[anchor=east] at (423,172.5) {$t=t_0$};
+\node[anchor=west] at (237,152.2) {Flow guidance};
+\draw[fill=shadef,draw=forecast,line width=.6bp,rounded corners=3bp] (164,31) rectangle (390,66);
+\gridglobe{182.0}{48.5}
+\node at (292.0,48.8) {$\flowexpr$};
+\draw[ff,rounded corners=2bp] (438.6,119)--(447,119)--(447,48.5)--(390.4,48.5);
+\globe{54}{48.5}
+\node at (54,74.2) {$\mathbf{x}_{t}^{b(m)}$};
+\draw[ff] (163.6,48.5)--(74,48.5);
+\node[text=forecast!84!black] at (118.5,59.7) {$t\leftarrow t+\Delta t$};
+\draw[cc,rounded corners=2bp] (39,60.0)--(39,86)--(215,86)--(215,108.1);
+\node at (127,95.3) {Flow guidance};
+\foreach \x/\type/\word in {121/ff/Forecast,193/aa/Assimilation,281/cc/Conditioning}{
+ \draw[\type] (\x,11.5)--(\x+17,11.5);
+ \node[anchor=west] at (\x+21,11.5){\word};
+}
+\end{tikzpicture}
+\end{document}

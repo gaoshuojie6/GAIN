@@ -1,0 +1,24 @@
+{
+  "extent": [
+    128,
+    172,
+    22,
+    56
+  ],
+  "point": [
+    39,
+    150
+  ],
+  "contrasts": [
+    "height",
+    "humidity"
+  ],
+  "members": 10,
+  "qref": 0.00016231173858825,
+  "values": {
+    "height": 100.173046875,
+    "humidity": 1.618497772142291e-05
+  },
+  "height_gpm": 10.214808000183549,
+  "humidity_percent": 9.9715386343564
+}

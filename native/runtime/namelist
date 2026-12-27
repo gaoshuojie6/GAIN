@@ -1,0 +1,32 @@
+&gmcore_control
+    nonhydrostatic  = .false.
+    nlon = 360
+    nlat = 181
+    nlev = 64
+    ptop = 8000
+    vert_coord_scheme = 'hybrid'
+    vert_coord_template = 'wrf_l64'
+    run_hours = 1
+    dt_dyn = 300
+    dt_adv = 600
+    prepare_regrid_gz = .false.
+    topo_file            = 'ETOPO1_Ice_g_gmt4.grd'
+    use_zs_zonal_filter = .true.
+    use_zs_grad_filter  = .true.
+    bkg_type             = 'era5'
+    bkg_era5_phs_case = 0
+    bkg_file = "2024030200.era5.nc"
+    case_name = "2024030200_generated_sample"
+    history_interval = "60 minutes"
+    output_h0_new_file = 'one_file'
+    use_div_damp = .true.
+    filter_coef_a = 7.6
+    div_damp_coef2 = 0.0078125
+    div_damp_coef4 = 0.01
+    pole_damp_coef = 0.25
+    output_h0 = .false.
+    output_h1 = .false.
+    output_h2 = .true.
+    output_nlev          = 27
+    output_plev_hPa = 1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 225, 200, 175, 150, 125, 100, 70, 50, 30, 20, 10, 7, 5, 3, 2, 1
+/

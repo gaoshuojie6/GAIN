@@ -1,0 +1,9 @@
+# Plotting only. Tested with Python 3.13.
+numpy>=1.26,<3
+scipy>=1.13
+pandas>=2.2
+xarray>=2024.11
+netCDF4>=1.6.5
+matplotlib>=3.9
+cartopy>=0.25
+pypdf>=6.10,<7

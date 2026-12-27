@@ -1,0 +1,25 @@
+# Scientific package pins for Linux x86_64, Python 3.12.2.
+# Install the matching PyTorch wheel for your system first.
+torch==2.6.0
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+xarray==2024.11.0
+netCDF4==1.6.5
+h5netcdf==1.7.3
+h5py==3.13.0
+cftime==1.6.4
+einops==0.8.1
+timm==1.0.22
+matplotlib==3.9.2
+cartopy==0.25.0
+tqdm==4.66.5
+properscoring==0.1
+numba==0.61.0
+pysteps==1.21.0
+accelerate==1.7.0
+ipython==8.27.0
+requests==2.32.3
+seaborn==0.13.2
+cfgrib==0.9.15.0
+eccodes==2.37.0
